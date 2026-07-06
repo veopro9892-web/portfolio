@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f1eee8;
+  --background-2: #e9e5db;
+  --card: #ffffff;
+  --foreground: #17191b;
+  --muted: #5f6368;
+  --teal: #40514e;
+  --teal-deep: #32403e;
+  --accent: #cdf463;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-2: var(--background-2);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-grotesk);
+  --font-serif: var(--font-instrument);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: #17191b;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* infinite marquee — two directions */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee-reverse 44s linear infinite;
+}
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+/* hero backdrop — layered radial mesh, no external assets */
+.hero-mesh {
+  background-color: #2c3a38;
+  background-image:
+    radial-gradient(1100px 700px at 85% 110%, rgb(205 244 99 / 0.22), transparent 60%),
+    radial-gradient(900px 600px at -10% -20%, rgb(233 229 219 / 0.28), transparent 55%),
+    radial-gradient(1200px 800px at 60% 30%, rgb(64 81 78 / 0.9), transparent 70%),
+    radial-gradient(800px 900px at 20% 80%, #222d2b, transparent 65%);
+}
+
+/* film grain to break flat gradients */
+.bg-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Lumora hero ---------- */
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(180deg,
+    rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%,
+    rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%,
+    rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Tahoe glass button — static top-lit variant of ui/apple-tahoe-liquid-glass-button
+   layer stack, usable on <a> and <button> over any live DOM background */
+.glass-btn {
+  position: relative;
+  isolation: isolate;
+  background-color: color-mix(in srgb, white 22%, transparent);
+  backdrop-filter: blur(6px) saturate(180%) brightness(1.05);
+  -webkit-backdrop-filter: blur(6px) saturate(180%) brightness(1.05);
+  background-image: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.22) 0%, transparent 60%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 2.5px 0 -1.5px rgba(255, 255, 255, 0.75),
+    inset 0 -1.5px 0 -1px rgba(255, 255, 255, 0.35),
+    inset 0 -1px 4px 0 rgba(0, 0, 0, 0.10),
+    inset 0 3px 4px -2px rgba(0, 0, 0, 0.12),
+    0 4px 10px 0 rgba(0, 0, 0, 0.14),
+    0 9px 18px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 0.4s cubic-bezier(0.4, 1.5, 0.3, 1);
+}
+.glass-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1.2px;
+  background: conic-gradient(from 0deg at 50% 50%,
+    rgba(255,255,255,0.65) 0deg, rgba(255,255,255,0.18) 70deg,
+    rgba(255,255,255,0.08) 140deg, rgba(255,255,255,0.30) 180deg,
+    rgba(255,255,255,0.08) 220deg, rgba(255,255,255,0.18) 290deg,
+    rgba(255,255,255,0.65) 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.glass-btn:hover {
+  transform: scale(1.04);
+}
+.glass-btn:active {
+  transform: scale(0.96);
+}
+/* tinted variants — Tailwind bg-* utilities lose to this unlayered rule, so tint here */
+.glass-btn-dark {
+  background-color: rgba(23, 25, 27, 0.55);
+}
+.glass-btn-accent {
+  background-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.train-bob {
+  animation: trainBob 3s ease-in-out infinite;
+  transform: scale(1.03);
+}
+
+@keyframes trainBob {
+  0%, 100% { transform: translateY(0) scale(1.03); }
+  50% { transform: translateY(-6px) scale(1.03); }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .train-bob {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
