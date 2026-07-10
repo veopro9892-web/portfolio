@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const VIDEOS = [
   {
@@ -37,11 +37,33 @@ const SANS = "system-ui, sans-serif";
 export function LumoraHero() {
   const [activeVideo, setActiveVideo] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  // which videos are allowed to download — only the first at boot
+  const [loaded, setLoaded] = useState<boolean[]>([true, false, false, false]);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const isDark = activeVideo === 2;
   const content = isDark ? DARK : "#ffffff";
 
+  const load = (i: number) =>
+    setLoaded((prev) => (prev[i] ? prev : prev.map((v, k) => (k === i ? true : v))));
+
+  // once the first video is playing, quietly preload the rest in the background
+  useEffect(() => {
+    const first = videoRefs.current[0];
+    if (!first) return;
+    const preloadRest = () => setLoaded([true, true, true, true]);
+    if (!first.paused && first.readyState >= 3) {
+      preloadRest();
+      return;
+    }
+    first.addEventListener("playing", preloadRest, { once: true });
+    return () => first.removeEventListener("playing", preloadRest);
+  }, []);
+
   const switchVideo = (i: number) => {
     if (i === activeVideo || isTransitioning) return;
+    load(i);
+    const el = videoRefs.current[i];
+    if (el) el.play().catch(() => {});
     setActiveVideo(i);
     setIsTransitioning(true);
     setTimeout(() => setIsTransitioning(false), 1000); // matches CSS crossfade
@@ -49,15 +71,30 @@ export function LumoraHero() {
 
   return (
     <section className="relative h-screen w-full overflow-hidden bg-black">
+      {/* instant gradient backdrop so there's never a black flash while video buffers */}
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg,#3a4a7a 0%,#8b6f9e 45%,#c98a86 72%,#4a3b52 100%)",
+        }}
+      />
+
       {/* video stack */}
       {VIDEOS.map((v, i) => (
         <video
           key={v.src}
-          src={v.src}
-          autoPlay
+          ref={(el) => {
+            videoRefs.current[i] = el;
+          }}
+          src={loaded[i] ? v.src : undefined}
+          autoPlay={i === 0}
           muted
           loop
           playsInline
+          preload={i === 0 ? "auto" : "none"}
+          onMouseEnter={() => load(i)}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
             i === activeVideo ? "opacity-100" : "opacity-0"
           }`}
@@ -129,6 +166,7 @@ export function LumoraHero() {
               <button
                 key={v.label}
                 onClick={() => switchVideo(i)}
+                onMouseEnter={() => load(i)}
                 className={`border-b-2 pb-1 text-xs tracking-wide transition-all duration-700 sm:text-sm ${
                   i === activeVideo
                     ? "opacity-100"

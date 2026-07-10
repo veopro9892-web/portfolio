@@ -1,7 +1,7 @@
 "use client";
 
 import { Reveal } from "./reveal";
-import { Palette, Code2, Sprout } from "lucide-react";
+import { Palette, Code2, Megaphone, Sprout } from "lucide-react";
 
 const SERVICES = [
   {
@@ -28,6 +28,17 @@ const SERVICES = [
   },
   {
     n: "03.",
+    title: "Digital marketing",
+    desc: "SEO, social content, ads and email that pull traffic to the site and turn it into leads.",
+    tags: ["SEO", "Social", "Ads"],
+    Icon: Megaphone,
+    style: "bg-teal text-card",
+    glow: "rgba(205,244,99,0.14)",
+    hover: "group-hover:shadow-[0_30px_80px_-20px_rgba(64,81,78,0.55)]",
+    ring: "border-white/10",
+  },
+  {
+    n: "04.",
     title: "Care & growth",
     desc: "Hosting, analytics, content updates and new features after launch, so the site keeps earning.",
     tags: ["Hosting", "Analytics", "Support"],
@@ -42,7 +53,7 @@ const SERVICES = [
 export function Services() {
   return (
     <section id="services" className="px-4 py-6 md:px-6">
-      <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
+      <div className="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICES.map((s, idx) => (
           <Reveal key={s.n} delay={idx * 0.1}>
             <div

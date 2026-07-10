@@ -44,6 +44,11 @@ export function About() {
                 person actually building your product — from a one-page site to
                 a full platform with payments, dashboards and video calls.
               </p>
+              <p>
+                Beyond the build, I run the digital marketing too — SEO, social
+                content, ads and email — so the site doesn&apos;t just look good,
+                it pulls in traffic and turns visitors into clients.
+              </p>
             </div>
             <div className="mt-8 flex items-center gap-2">
               <a

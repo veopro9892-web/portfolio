@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="600" viewBox="0 0 1050 600" font-family="'Space Grotesk',sans-serif">
+  <defs>
+    <clipPath id="round"><rect width="1050" height="600" rx="24"/></clipPath>
+    <filter id="qrGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#cdf463" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="1050" height="600" fill="#0a0a0b"/>
+
+    <!-- ticks -->
+    <text x="56" y="70" font-family="'JetBrains Mono',monospace" font-size="20" letter-spacing="4" fill="#f4f2ec" fill-opacity="0.35">[ SCAN ]</text>
+    <text x="994" y="70" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="20" letter-spacing="4" fill="#f4f2ec" fill-opacity="0.35">01 / 01</text>
+
+    <!-- QR panel (replace the image href with your final QR) -->
+    <g filter="url(#qrGlow)">
+      <rect x="405" y="150" width="240" height="240" rx="24" fill="#f4f2ec"/>
+    </g>
+    <image x="429" y="174" width="192" height="192"
+      href="https://api.qrserver.com/v1/create-qr-code/?size=480x480&amp;data=https://portfolio-steel-alpha-aulckr91db.vercel.app/&amp;bgcolor=f4f2ec&amp;color=0a0a0b&amp;qzone=1"/>
+
+    <!-- corner brackets -->
+    <path d="M383 172 v-14 a6 6 0 0 1 6 -6 h14" fill="none" stroke="#f4f2ec" stroke-opacity="0.5" stroke-width="3"/>
+    <path d="M667 368 v14 a6 6 0 0 1 -6 6 h-14" fill="none" stroke="#f4f2ec" stroke-opacity="0.5" stroke-width="3"/>
+
+    <!-- see the work -->
+    <text x="525" y="452" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="24" letter-spacing="7" fill="#cdf463">SEE THE WORK →</text>
+
+    <!-- contact row -->
+    <line x1="56" y1="500" x2="994" y2="500" stroke="#f4f2ec" stroke-opacity="0.15"/>
+    <text x="56" y="536" font-family="'JetBrains Mono',monospace" font-size="20" letter-spacing="1.6" fill="#f4f2ec">VINAYAK</text>
+    <text x="56" y="562" font-family="'JetBrains Mono',monospace" font-size="16" letter-spacing="3.2" fill="#cdf463">FOUNDER</text>
+    <text x="525" y="546" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="20" letter-spacing="1.6" fill="#f4f2ec" fill-opacity="0.65">+91 81081 06657</text>
+    <text x="994" y="546" text-anchor="end" font-family="'JetBrains Mono',monospace" font-size="20" letter-spacing="1.6" fill="#f4f2ec" fill-opacity="0.65">elevatestudios.in</text>
+  </g>
+</svg>

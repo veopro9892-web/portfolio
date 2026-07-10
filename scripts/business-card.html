@@ -1,0 +1,117 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #1a1a1c; display: flex; flex-direction: column; gap: 60px; align-items: center; padding: 60px; }
+  /* 3.5in x 2in at 300dpi */
+  .card {
+    width: 1050px; height: 600px; position: relative; overflow: hidden;
+    background: #0a0a0b; border-radius: 24px;
+    font-family: 'Space Grotesk', sans-serif; color: #f4f2ec;
+  }
+  .grain::after {
+    content: ''; position: absolute; inset: 0; opacity: .06; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* FRONT */
+  .front .wordmark {
+    position: absolute; left: -28px; top: 96px;
+    font-size: 300px; font-weight: 700; letter-spacing: -0.04em; line-height: .8;
+    white-space: nowrap;
+  }
+  .front .studios {
+    position: absolute; left: 56px; top: 392px;
+    font-size: 34px; letter-spacing: .78em; color: #cdf463; font-weight: 500;
+  }
+  .front .loadbar {
+    position: absolute; left: 56px; top: 508px; width: 500px; height: 5px;
+    background: rgba(255,255,255,.12); border-radius: 3px;
+  }
+  .front .loadbar::before {
+    content: ''; position: absolute; inset: 0; width: 90%;
+    background: #cdf463; border-radius: 3px;
+    box-shadow: 0 0 18px rgba(205,244,99,.8);
+  }
+  .front .pct {
+    position: absolute; left: 574px; top: 499px;
+    font-size: 20px; color: rgba(244,242,236,.6); letter-spacing: .1em;
+  }
+  .front .tagline {
+    position: absolute; left: 56px; top: 452px;
+    font-size: 21px; color: rgba(244,242,236,.75); letter-spacing: .22em;
+  }
+  .front .est {
+    position: absolute; right: 56px; top: 44px; text-align: right;
+    font-size: 20px; line-height: 1.5; color: rgba(244,242,236,.55); letter-spacing: .18em;
+  }
+  .cursor {
+    position: absolute; right: 250px; top: 240px; width: 44px; height: 44px;
+  }
+  .cursor svg { filter: drop-shadow(0 4px 14px rgba(205,244,99,.55)); }
+
+  /* BACK */
+  .back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+  .qrwrap {
+    position: relative;
+    padding: 24px; border-radius: 32px; background: #f4f2ec;
+    box-shadow: 0 0 44px rgba(205,244,99,.45), 0 0 90px rgba(205,244,99,.18);
+  }
+  .qrwrap img { display: block; width: 240px; height: 240px; border-radius: 12px; }
+  /* corner brackets */
+  .qrwrap::before, .qrwrap::after {
+    content: ''; position: absolute; width: 40px; height: 40px;
+    border: 3px solid rgba(244,242,236,.5);
+  }
+  .qrwrap::before { left: -22px; top: -22px; border-right: none; border-bottom: none; border-radius: 10px 0 0 0; }
+  .qrwrap::after { right: -22px; bottom: -22px; border-left: none; border-top: none; border-radius: 0 0 10px 0; }
+  .back .see { font-size: 24px; letter-spacing: .3em; color: #cdf463; }
+  .back .who {
+    position: absolute; bottom: 46px; left: 56px; right: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(244,242,236,.15); padding-top: 26px;
+    font-size: 20px; color: rgba(244,242,236,.65); letter-spacing: .08em;
+  }
+  .back .who .name { color: #f4f2ec; }
+  .back .who .name small { display: block; color: #cdf463; font-size: 16px; letter-spacing: .2em; }
+  .back .who .dot { color: rgba(244,242,236,.25); }
+  .back .tick { position: absolute; top: 56px; left: 56px; font-size: 20px; color: rgba(244,242,236,.35); letter-spacing: .2em; }
+  .back .tick2 { position: absolute; top: 56px; right: 56px; font-size: 20px; color: rgba(244,242,236,.35); letter-spacing: .2em; }
+</style>
+</head>
+<body>
+
+<div class="card front grain" id="front">
+  <div class="wordmark">ELEVATE</div>
+  <div class="studios mono">STUDIOS</div>
+  <div class="cursor">
+    <svg viewBox="0 0 24 24" width="44" height="44"><path d="M4 2l16 9.5-7.2 1.6L9.5 20z" fill="#cdf463"/></svg>
+  </div>
+  <div class="tagline mono">WE DESIGN. YOU ELEVATE.</div>
+  <div class="loadbar"></div>
+  <div class="pct mono">90%</div>
+  <div class="est mono">EST. 2026 — INDIA<br>WEB DESIGN &amp; DEVELOPMENT</div>
+</div>
+
+<div class="card back grain" id="back">
+  <span class="tick mono">[ SCAN ]</span>
+  <span class="tick2 mono">01 / 01</span>
+  <div class="qrwrap">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=480x480&data=https://portfolio-steel-alpha-aulckr91db.vercel.app/&bgcolor=f4f2ec&color=0a0a0b&qzone=1" alt="qr">
+  </div>
+  <div class="see mono">SEE THE WORK →</div>
+  <div class="who mono">
+    <span class="name">VINAYAK<small>FOUNDER</small></span>
+    <span class="dot">|</span>
+    <span>+91 81081 06657</span>
+    <span class="dot">|</span>
+    <span>elevatestudios.in</span>
+  </div>
+</div>
+
+</body>
+</html>
